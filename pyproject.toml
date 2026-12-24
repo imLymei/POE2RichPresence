@@ -1,0 +1,33 @@
+[project]
+name = "poe2richpresence"
+version = "0.1.0"
+description = "Discord Rich Presence for Path of Exile 2, read from the game's Client.txt log"
+readme = "README.md"
+authors = [
+    { name = "imlymei", email = "lymeicontato@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+  "psutil>=7.2.2",
+]
+
+[project.optional-dependencies]
+# Pillow is the only pip-installable piece the tray needs; gi/PIL-on-Linux
+# normally comes from the nix dev shell (flake.nix), macOS/Windows have no
+# StatusNotifierItem host.
+tray = [
+  "pillow>=10",
+]
+
+[project.scripts]
+poe2richpresence = "poe2richpresence:main"
+
+[tool.ruff.lint]
+# ruff >=0.17 defaults grew opinionated families (S, BLE, SIM, FURB, RET...)
+# that fight this codebase's deliberate broad-fallback style; pin the useful set.
+select = ["E4", "E7", "E9", "F", "I"]
+[tool.mypy]
+mypy_path = "stubs"
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
